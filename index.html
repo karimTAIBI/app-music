@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeTunes - Lecteur de Musique Saisonnier</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="theme-spring">
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <div>
+                    <h1>VibeTunes</h1>
+                    <p>Lecteur de Musique Saisonnier</p>
+                </div>
+            </div>
+            <div class="season-selector">
+                <button class="season-btn" onclick="toggleSeasonMenu()">
+                    <i class="fas fa-palette"></i>
+                    <span id="current-season-emoji">🌸</span>
+                    <span id="current-season-text">Printemps</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="season-menu" id="season-menu">
+                    <div class="season-option" data-season="spring">
+                        <span>🌸</span>
+                        <span>Printemps</span>
+                    </div>
+                    <div class="season-option" data-season="summer">
+                        <span>☀️</span>
+                        <span>Été</span>
+                    </div>
+                    <div class="season-option" data-season="autumn">
+                        <span>🍂</span>
+                        <span>Automne</span>
+                    </div>
+                    <div class="season-option" data-season="winter">
+                        <span>❄️</span>
+                        <span>Hiver</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search -->
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Recherchez des chansons et artistes...">
+                <button id="search-btn" onclick="searchMusic()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Now Playing -->
+        <div class="now-playing">
+            <h2>En cours de lecture</h2>
+            <div class="track-info">
+                <div class="album-art">
+                    <i class="fas fa-music"></i>
+                </div>
+                <h3 id="track-title">Sélectionnez une chanson à écouter</h3>
+                <p id="track-artist">VibeTunes</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="time-info">
+                    <span id="current-time">0:00</span>
+                    <span id="total-time">0:00</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="control-btn" onclick="previousTrack()">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="play-btn" id="play-btn" onclick="togglePlay()">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="control-btn" onclick="nextTrack()">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Results -->
+        <div class="search-results">
+            <h2>Résultats de recherche</h2>
+            <div class="results-list" id="results-list">
+                <div class="empty-state">
+                    <i class="fas fa-music"></i>
+                    <p>Recherchez des chansons pour afficher les résultats ici</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="audio-player" preload="metadata"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

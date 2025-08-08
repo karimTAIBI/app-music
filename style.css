@@ -1,0 +1,454 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.5s ease;
+    min-height: 100vh;
+}
+
+/* Season Themes */
+:root {
+    --border-radius: 12px;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+/* Spring Theme - Fresh greens and soft pinks */
+.theme-spring {
+    --bg-color: #f8fffe;
+    --card-bg: #f0fff4;
+    --primary-color: #228b22;
+    --secondary-color: #ff69b4;
+    --accent-color: #32cd32;
+    --text-color: #2d4a2d;
+    --text-secondary: #5a7a5a;
+    --border-color: #90ee90;
+    --hover-color: #98fb98;
+}
+
+/* Summer Theme - Bright blues and sunny yellows */
+.theme-summer {
+    --bg-color: #f0f8ff;
+    --card-bg: #e6f3ff;
+    --primary-color: #1e90ff;
+    --secondary-color: #ffd700;
+    --accent-color: #00bfff;
+    --text-color: #1a365d;
+    --text-secondary: #4a6fa5;
+    --border-color: #87ceeb;
+    --hover-color: #b0e0e6;
+}
+
+/* Autumn Theme - Warm oranges and browns */
+.theme-autumn {
+    --bg-color: #fff8f0;
+    --card-bg: #fdf2e9;
+    --primary-color: #d2691e;
+    --secondary-color: #cd853f;
+    --accent-color: #ff8c00;
+    --text-color: #5d4037;
+    --text-secondary: #8d6e63;
+    --border-color: #deb887;
+    --hover-color: #f4a460;
+}
+
+/* Winter Theme - Cool blues and whites */
+.theme-winter {
+    --bg-color: #f8fafc;
+    --card-bg: #f1f5f9;
+    --primary-color: #2563eb;
+    --secondary-color: #64748b;
+    --accent-color: #0ea5e9;
+    --text-color: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #cbd5e1;
+    --hover-color: #e2e8f0;
+}
+
+/* Container */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    background: var(--primary-color);
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.logo p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Season Selector */
+.season-selector {
+    position: relative;
+}
+
+.season-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.season-btn:hover {
+    background: var(--hover-color);
+}
+
+.season-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    display: none;
+    z-index: 100;
+    margin-top: 5px;
+}
+
+.season-menu.show {
+    display: block;
+}
+
+.season-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.season-option:hover {
+    background: var(--hover-color);
+}
+
+.season-option span:first-child {
+    font-size: 1.2rem;
+}
+
+/* Search */
+.search-container {
+    margin-bottom: 30px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.search-box input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background: white;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.search-box button {
+    padding: 12px 20px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.search-box button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Now Playing */
+.now-playing {
+    background: linear-gradient(135deg, var(--primary-color)15, var(--secondary-color)15);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.now-playing h2 {
+    margin-bottom: 25px;
+    font-size: 1.3rem;
+}
+
+.track-info {
+    margin-bottom: 25px;
+}
+
+.album-art {
+    width: 120px;
+    height: 120px;
+    background: var(--secondary-color);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.album-art i {
+    font-size: 3rem;
+    color: white;
+}
+
+.track-info h3 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.track-info p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* Progress Bar */
+.progress-container {
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--border-color);
+    border-radius: 3px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: var(--primary-color);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.time-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.control-btn {
+    width: 50px;
+    height: 50px;
+    border: 2px solid var(--border-color);
+    background: var(--card-bg);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    background: var(--hover-color);
+    transform: scale(1.1);
+}
+
+.play-btn {
+    width: 70px;
+    height: 70px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.play-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Search Results */
+.search-results {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.search-results h2 {
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--text-secondary);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.results-list {
+    display: none;
+}
+
+.track-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.track-item:hover {
+    background: var(--hover-color);
+    transform: translateX(5px);
+}
+
+.track-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    margin-left: 15px;
+}
+
+.track-details {
+    flex: 1;
+}
+
+.track-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.track-artist {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.track-duration {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .controls {
+        gap: 15px;
+    }
+    
+    .control-btn {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .play-btn {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.playing {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
